@@ -22,7 +22,7 @@ export default function PrivacyPolicy() {
 
                         <div className="prose">
                             <p className="mono" style={{ marginBottom: 24 }}>
-                                Last updated: 22 October 2026
+                                Last updated: 3 December 2026
                             </p>
 
                             <p>
@@ -62,7 +62,7 @@ export default function PrivacyPolicy() {
                                 <li><strong>Cloud infrastructure:</strong> Vercel (website and application hosting) and Convex (database, hosted in the EU).</li>
                                 <li><strong>Sign-in:</strong> Clerk (account creation, login and your email address).</li>
                                 <li><strong>Payment processing:</strong> Stripe (subscription and one-off payments) and, if you choose to connect it, GoCardless (bank payments from your customers on your invoices).</li>
-                                <li><strong>Analytics and advertising (website only, with your consent):</strong> Google (Analytics) and Meta (Pixel).</li>
+                                <li><strong>Analytics and advertising (with your consent):</strong> Google (Analytics), Meta (Pixel) and PostHog (product analytics, hosted in the EU).</li>
                                 <li><strong>Email:</strong> Resend, which delivers the quotes and invoices you send and any account emails.</li>
                                 <li><strong>PDF generation:</strong> PDFShift, which receives the content of a quote or invoice (including your customer's name and address) only to turn it into a PDF.</li>
                                 <li><strong>Maps and addresses (the application, only when you use these features):</strong> Google (Google Maps Platform). When you show a customer's address on a map, start typing an address and pick a suggestion, measure an area on the satellite map, or work out a travel distance, the address or place you typed, the area of the map you are viewing and your IP address are sent to Google so it can return the map, suggestions or route. Nothing is sent to Google unless you use one of these features, and Google's code is not loaded until you do.</li>
@@ -81,10 +81,10 @@ export default function PrivacyPolicy() {
 
                             <h3>Cookies and analytics</h3>
                             <p>
-                                <strong>The application</strong> (app.pricem8.uk) uses the cookies and similar storage needed to keep you signed in and remember simple preferences. It asks the same cookie question as this website (your answer is shared between the two), and only if you say Yes does it tell Google Analytics and Meta that you signed up or started a trial, so that I can tell whether advertising is working. When you use a map feature in the application, Google's map code is loaded at that moment and Google may set its own cookies or similar storage as part of providing the map, under its own privacy policy.
+                                <strong>The application</strong> (app.pricem8.uk) uses the cookies and similar storage needed to keep you signed in and remember simple preferences. It asks the same cookie question as this website (your answer is shared between the two), and only if you say Yes does it tell Google Analytics and Meta that you signed up or started a trial, so that I can tell whether advertising is working. If you say Yes it also uses PostHog, hosted in the EU, to see which steps people take in the application (for example signing up, starting a trial, creating and sending a quote or invoice) and which pages they visit, so that I can see where people get stuck and improve PriceM8. PostHog knows you only by an anonymous identifier for your account: it is not given your name, email address, business name or anything you type into the application (customer names, addresses and prices are never sent), and I do not use session recordings or automatic click capture. When you use a map feature in the application, Google's map code is loaded at that moment and Google may set its own cookies or similar storage as part of providing the map, under its own privacy policy.
                             </p>
                             <p>
-                                <strong>This website</strong> (pricem8.uk) asks before it sets any cookies that are not strictly necessary. If you choose Yes, it uses Google Analytics (to see which pages are read and how people find the site) and the Meta Pixel (to measure whether adverts on Facebook and Instagram lead to visits and sign-ups). Google and Meta can set their own cookies and receive information about your visit under their own privacy policies. If you choose No, or do not answer, neither is loaded. You can change your choice at any time with Cookie settings in the footer of every page.
+                                <strong>This website</strong> (pricem8.uk) asks before it sets any cookies that are not strictly necessary. If you choose Yes, it uses Google Analytics (to see which pages are read and how people find the site), the Meta Pixel (to measure whether adverts on Facebook and Instagram lead to visits and sign-ups) and PostHog (hosted in the EU, to see which pages are read and whether visitors go on to sign up). Google, Meta and PostHog can set their own cookies and receive information about your visit under their own privacy policies. If you choose No, or do not answer, none of them is loaded. You can change your choice at any time with Cookie settings in the footer of every page.
                             </p>
 
                             <h3>5. Data Security</h3>

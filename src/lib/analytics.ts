@@ -1,6 +1,8 @@
 // Google Analytics 4 and the Meta Pixel, loaded only after consent (see consent.ts). The two IDs
 // are public identifiers (they appear in every visitor's page source), not secrets. They are the
 // SAME properties the old site used, so history continues.
+import { captureEvent, disableProductAnalytics, loadProductAnalytics } from './productAnalytics'
+
 const GA_MEASUREMENT_ID = 'G-WYH1QNWCY6'
 const META_PIXEL_ID = '903165502492501'
 
@@ -60,6 +62,7 @@ export function loadTrackers(): void {
     w[`ga-disable-${GA_MEASUREMENT_ID}`] = false
     installGoogle(w)
     installMeta(w)
+    loadProductAnalytics()
 }
 
 export function trackPageView(path: string): void {
@@ -79,6 +82,7 @@ export function trackStartTrialClick(): void {
     const w = window as unknown as AnyWindow
     w.gtag?.('event', 'start_trial_click', { link_url: 'https://app.pricem8.uk/signup' })
     w.fbq?.('trackCustom', 'StartTrialClick')
+    captureEvent('start_trial_click')
 }
 
 // Called when consent is withdrawn after trackers were loaded. A script already on the page can't
@@ -89,11 +93,12 @@ export function disableTrackers(): void {
     const w = window as unknown as AnyWindow
     w[`ga-disable-${GA_MEASUREMENT_ID}`] = true
     w.fbq?.('consent', 'revoke')
+    disableProductAnalytics()
     const host = window.location.hostname
     const roots = [host, `.${host}`, `.${host.split('.').slice(-2).join('.')}`]
     for (const cookie of document.cookie.split(';')) {
         const name = cookie.split('=')[0].trim()
-        if (/^(_ga|_gid|_gat|_fbp|_fbc)/.test(name)) {
+        if (/^(_ga|_gid|_gat|_fbp|_fbc|ph_)/.test(name)) {
             for (const domain of roots) {
                 document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${domain}`
             }

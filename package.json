@@ -23,6 +23,7 @@
     "express": "^4.18.2",
     "framer-motion": "^12.23.24",
     "lucide-react": "^0.554.0",
+    "posthog-js": "^1.457.5",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^7.9.6",

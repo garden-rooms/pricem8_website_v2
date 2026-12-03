@@ -94,8 +94,8 @@ export default function CookieConsent() {
         >
             <div style={{ maxWidth: 920, margin: '0 auto', display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
                 <p style={{ margin: 0, flex: '2 1 360px' }}>
-                    Can I use analytics and advertising cookies? They tell me which pages help and whether my ads reach
-                    anyone. Nothing is set unless you say yes, and you can change your mind any time from the footer.{' '}
+                    Can I use analytics and advertising cookies? They tell me which pages help, whether my ads reach
+                    anyone, and which parts of PriceM8 are useful. Nothing is set unless you say yes, and you can change your mind any time from the footer.{' '}
                     <Link to="/privacy-policy" style={{ color: 'inherit', textDecoration: 'underline' }}>
                         Details
                     </Link>
