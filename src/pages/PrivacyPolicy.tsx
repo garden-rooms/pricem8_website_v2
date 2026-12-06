@@ -22,7 +22,7 @@ export default function PrivacyPolicy() {
 
                         <div className="prose">
                             <p className="mono" style={{ marginBottom: 24 }}>
-                                Last updated: 3 December 2026
+                                Last updated: 6 December 2026
                             </p>
 
                             <p>
@@ -77,6 +77,10 @@ export default function PrivacyPolicy() {
                             <h3>Your customers' data</h3>
                             <p>
                                 When you enter your own customers' details into PriceM8, you decide why and how they are used and PriceM8 handles them only on your behalf to provide the service. They are not used for marketing and are not shared except with the providers listed above. If you use the map, address lookup, measuring or travel distance features on a customer's address, that address (not their name or other details) is sent to Google for that purpose, as described above.
+                            </p>
+
+                            <p>
+                                If you send a customer extra work to approve, their answer is recorded as proof for you: the name they type, the date and time, and the IP address and browser they used. It is kept with your quote and invoice for your records, is shown only to you, and is not used for anything else.
                             </p>
 
                             <h3>Cookies and analytics</h3>
