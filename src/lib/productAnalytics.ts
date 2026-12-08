@@ -3,7 +3,7 @@
 // stopped again if they withdraw. The app (app.pricem8.uk) loads it the same way with the same key, so one visitor stays one person from
 // the first page view here, through sign-up, and into the app (the cookie is set for the parent domain, pricem8.uk).
 //
-// Records page views and the named events only: no automatic click capture and no session recordings. The project key is a public
+// Records page views, the named events and screen recordings (what is typed into a form is masked): no automatic click capture. The project key is a public
 // identifier (it is in every page's source), not a secret. EU region, so the data stays in Europe.
 const POSTHOG_KEY = 'phc_hLyuEboIR4nhKcMynPje3ck2ktHySGlWo0RkEt5RsKG'
 const POSTHOG_API_HOST = 'https://eu.i.posthog.com'
@@ -42,9 +42,12 @@ export function loadProductAnalytics(): void {
             person_profiles: 'identified_only',
             // the site is a single-page app: a page view on every route change, not just the first load
             capture_pageview: 'history_change',
-            // no automatic click and form capture, no recordings
+            // no automatic click and form capture
             autocapture: false,
-            disable_session_recording: true,
+            // Screen recordings (founder, 2026-12-08), to see how visitors read the site. There is no customer data on the site; what is typed into a
+            // form (the contact form) is still masked. (Needs "Record user sessions" switched on in the PostHog project's settings.)
+            disable_session_recording: false,
+            session_recording: { maskAllInputs: true },
             respect_dnt: true,
         })
         client = posthog as unknown as PostHogLike
