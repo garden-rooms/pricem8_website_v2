@@ -105,7 +105,7 @@ export default function RoastMyQuote() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit}>
+                <form data-private onSubmit={handleSubmit}>
                   <div className="field">
                     <label htmlFor="quote">Paste your quote text or description</label>
                     <textarea

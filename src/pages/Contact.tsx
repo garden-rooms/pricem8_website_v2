@@ -82,7 +82,7 @@ export default function Contact() {
                 <section style={{ paddingTop: 0 }}>
                     <div className="wrap" style={{ maxWidth: 640 }}>
                         <AnimatedSection className="form-card" delay={0.1}>
-                            <form className="space-y-6" onSubmit={async (e) => {
+                            <form data-private className="space-y-6" onSubmit={async (e) => {
                                 e.preventDefault();
                                 const form = e.target as HTMLFormElement;
                                 const formData = new FormData(form);

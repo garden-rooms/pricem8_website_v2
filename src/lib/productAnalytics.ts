@@ -3,7 +3,7 @@
 // stopped again if they withdraw. The app (app.pricem8.uk) loads it the same way with the same key, so one visitor stays one person from
 // the first page view here, through sign-up, and into the app (the cookie is set for the parent domain, pricem8.uk).
 //
-// Records page views, the named events and screen recordings (what is typed into a form is masked): no automatic click capture. The project key is a public
+// Records page views, the named events and screen recordings (only the critical data is hidden, see privateData.ts): no automatic click capture. The project key is a public
 // identifier (it is in every page's source), not a secret. EU region, so the data stays in Europe.
 const POSTHOG_KEY = 'phc_hLyuEboIR4nhKcMynPje3ck2ktHySGlWo0RkEt5RsKG'
 const POSTHOG_API_HOST = 'https://eu.i.posthog.com'
@@ -15,6 +15,8 @@ type PostHogLike = {
     opt_in_capturing: () => void
     reset: () => void
 }
+
+import { maskText, shouldMaskInput, shouldMaskText } from './privateData'
 
 let client: PostHogLike | null = null
 let started = false
@@ -44,10 +46,16 @@ export function loadProductAnalytics(): void {
             capture_pageview: 'history_change',
             // no automatic click and form capture
             autocapture: false,
-            // Screen recordings (founder, 2026-12-08), to see how visitors read the site. There is no customer data on the site; what is typed into a
-            // form (the contact form) is still masked. (Needs "Record user sessions" switched on in the PostHog project's settings.)
+            // Screen recordings (founder, 2026-12-08), to see how visitors use the site and its calculators. Only the CRITICAL data is hidden: what is
+            // typed into the contact and quote-review forms, anything that looks like an email, phone number or postcode, and passwords. (Needs "Record user sessions" switched on in the PostHog project's settings.)
             disable_session_recording: false,
-            session_recording: { maskAllInputs: true },
+            session_recording: {
+                maskAllInputs: false,
+                maskInputOptions: { password: true, email: true, tel: true },
+                maskTextSelector: '[data-private]',
+                maskTextFn: (text: string, element?: HTMLElement) => (shouldMaskText(text, element) ? maskText(text) : text),
+                maskInputFn: (text: string, element?: HTMLElement) => (shouldMaskInput(element, text) ? maskText(text) : text),
+            },
             respect_dnt: true,
         })
         client = posthog as unknown as PostHogLike
